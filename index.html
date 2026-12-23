@@ -1,0 +1,595 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SHEIN 全托管运营工作台 · 界面演示（虚构数据）">
+<title>SHEIN 运营工作台 · 界面演示</title>
+<style>
+:root{
+  --ink:#12211c;--sub:#5d726b;--line:#e2eae6;--card:#fff;--bg:#f3f6f4;
+  --brand:#0f3d31;--brand-2:#17624f;--accent:#1f9d68;--amber:#b7791f;--bad:#b4413c;--soft:#f6faf8;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font-family:inherit}
+.shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
+.rail{background:linear-gradient(180deg,#0c2f27 0%,#0f3d31 60%,#0e352b 100%);padding:14px 10px 12px;color:#cfe3db;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7fe3b5,#2fa37a);color:#083b2c;font-weight:900;display:grid;place-items:center;font-size:15px}
+.brand strong{display:block;font-size:14px;color:#fff;letter-spacing:.02em}
+.brand small{display:block;font-size:11px;color:#86a89c}
+.nav-caption{font-size:10.5px;letter-spacing:.14em;color:#86a89c;font-weight:600;margin:14px 10px 6px}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:#cfe3db;font-size:13px;border-radius:10px;min-height:38px;padding:0 10px;cursor:pointer;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-item.active{background:linear-gradient(90deg,rgba(127,227,181,.22),rgba(255,255,255,.05));color:#fff;box-shadow:inset 3px 0 0 #7fe3b5}
+.nav-item small{opacity:.55;font-size:11px}
+.rail-foot{border-top:1px solid rgba(255,255,255,.1);padding:12px 8px 2px;margin-top:12px;font-size:11px;color:#86a89c}
+.topbar{background:rgba(255,255,255,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);height:52px;display:flex;align-items:center;gap:14px;padding:0 28px;position:sticky;top:0;z-index:5}
+.crumb{font-size:12.5px;color:#7f938c}
+.crumb b{color:var(--ink)}
+.led{width:7px;height:7px;border-radius:50%;background:#2fb488;box-shadow:0 0 0 3px rgba(47,180,136,.18);margin-left:auto}
+.topbar .env{font-size:11.5px;color:#8aa39a}
+.canvas{padding:22px 28px 48px;max-width:1560px;margin:0 auto}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:2px 0 16px;padding:2px}
+.page-eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;color:#7f938c;font-weight:700}
+.page-eyebrow b{background:#e6f2eb;color:#1c5a44;border-radius:6px;padding:2px 7px;font-size:11px;letter-spacing:0}
+.page-eyebrow .dot{width:14px;height:1px;background:#b9cbc4}
+.page-head h1{margin:6px 0 4px;font-size:24px;letter-spacing:-.01em;line-height:1.2}
+.page-head p{margin:0;color:var(--sub);font-size:13px;line-height:1.55;max-width:82ch}
+.page-head-side{display:flex;gap:8px;flex-wrap:wrap;flex:none}
+.tag{font-size:11px;border-radius:999px;padding:3px 9px;font-weight:600;white-space:nowrap}
+.tag.mint{background:#e6f5ee;color:#1c6b51}
+.tag.amber{background:#fbf1dd;color:#8a5a12}
+.tag.plain{background:#eef2f0;color:#5d726b}
+.tag.bad{background:#fbe9e8;color:#9c322d}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,61,49,.04),0 14px 34px -26px rgba(15,61,49,.35)}
+.panel h2{font-size:16px;font-weight:700;margin:0}
+.sect-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.panel p{color:var(--sub);font-size:12.8px;line-height:1.6;margin:.4rem 0}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.metrics>div{background:var(--soft);border:1px solid #e6efea;border-radius:12px;padding:12px 14px;min-width:0}
+.metrics dt{font-size:12px;color:var(--sub);line-height:1.4}
+.metrics dd{margin:4px 0 0;font-size:25px;font-weight:800;letter-spacing:-.02em;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 14px}
+.kpi-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.kpi-label{font-size:12px;color:var(--sub)}
+.kpi-value{font-size:28px;font-weight:800;color:var(--brand);letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi-hint{font-size:11.5px;color:#7f938c;margin-top:2px}
+.tone-ok{color:#1c7a57}.tone-warn{color:var(--amber)}.tone-bad{color:var(--bad)}
+.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.module-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.module-card:hover{box-shadow:0 10px 26px -18px rgba(15,61,49,.5);transform:translateY(-1px)}
+.module-card .module-id{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8aa39a}
+.module-card h3{font-size:15px;margin:4px 0 6px}
+.module-card p{font-size:12.5px;color:var(--sub);margin:0 0 10px;line-height:1.55}
+.mod-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.mod-tab{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:7px 14px;font-size:13px;cursor:pointer}
+.mod-tab.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff}
+table{border-collapse:collapse;width:100%;font-size:12.8px}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #edf1ef;white-space:nowrap}
+thead th{background:#f7faf8;color:#4d635c;font-weight:600;font-size:12px;position:sticky;top:0}
+tbody tr:hover{background:#fafcfb}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td small{color:#8aa39a}
+.flag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;font-weight:600}
+.flag.ok{background:#e6f5ee;color:#1c6b51}
+.flag.warn{background:#fbf1dd;color:#8a5a12}
+.flag.bad{background:#fbe9e8;color:#9c322d}
+.flag.plain{background:#eef2f0;color:#5d726b}
+.btn{border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+.btn.secondary{background:#fff;color:var(--brand)}
+.btn.small{padding:5px 10px;font-size:12px}
+.input{border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;background:#fff;color:var(--ink)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.steps{display:grid;gap:6px;margin-top:10px}
+.step{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border:1px solid #e6efea;border-radius:10px;padding:8px 12px;font-size:12.5px}
+.step b{font-weight:600}
+.modal{position:fixed;inset:0;background:rgba(12,30,24,.42);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.open{display:flex}
+.modal-card{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px 22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
+.modal-card h3{margin:0 0 6px;font-size:16px}
+.modal-card p{color:var(--sub);font-size:12.8px;line-height:1.55;margin:0 0 12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f3d31;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
+.toast.show{opacity:1}
+.stat-row{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 2px}
+.stat-row div{font-size:12.5px;color:var(--sub)}
+.stat-row b{display:block;font-size:18px;color:var(--brand);font-variant-numeric:tabular-nums}
+.hint{font-size:11.5px;color:#7f938c;line-height:1.5}
+.ok-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#2fb488;margin-right:6px}
+@media(max-width:900px){.shell{grid-template-columns:64px minmax(0,1fr)}.brand strong,.brand small,.nav-item span,.nav-caption,.rail-foot{display:none}.nav-item{justify-content:center;padding:0}.canvas{padding:14px 14px 32px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark">S</div><div><strong>SHEIN 运营</strong><small>全托管工作台</small></div></div>
+    <div class="nav-caption">工作空间</div>
+    <button class="nav-item" data-route="overview"><span>总览</span><small>overview</small></button>
+    <button class="nav-item" data-route="auto"><span>自动抓取</span><small>auto</small></button>
+    <div class="nav-caption">正式模块</div>
+    <button class="nav-item" data-route="a1"><span>A1 销售日报</span><small>a1</small></button>
+    <button class="nav-item" data-route="a2"><span>A2 发货与人员</span><small>a2</small></button>
+    <button class="nav-item" data-route="a3"><span>A3 退件与退货</span><small>a3</small></button>
+    <button class="nav-item" data-route="a4"><span>A4 备货日报</span><small>a4</small></button>
+    <button class="nav-item" data-route="a5"><span>A5 活动报名</span><small>a5</small></button>
+    <button class="nav-item" data-route="a6"><span>A6 商品指标</span><small>a6</small></button>
+    <button class="nav-item" data-route="a9"><span>A9 备货与驳回</span><small>a9</small></button>
+    <button class="nav-item" data-route="a10"><span>A10 差评提醒</span><small>a10</small></button>
+    <button class="nav-item" data-route="sources"><span>数据来源</span><small>sources</small></button>
+    <div class="rail-foot">界面演示 · 全部数据为虚构示例<br>不连接 SHEIN，不包含真实店铺数据</div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="crumb">运营工作台 / <b id="crumb">总览</b></div>
+      <span class="led"></span><span class="env">演示环境 · 虚构数据</span>
+    </header>
+    <div class="canvas">
+      <div class="page-head">
+        <div class="page-head-main">
+          <div class="page-eyebrow"><b id="eyebrow">DEMO</b><span class="dot"></span><span id="eyebrow-route">overview</span></div>
+          <h1 id="page-title">总览</h1>
+          <p id="page-desc">全托管运营工作台界面演示。</p>
+        </div>
+        <div class="page-head-side"><span class="tag plain">静态演示</span><span class="tag mint">虚构数据</span></div>
+      </div>
+
+      <!-- 总览 -->
+      <section data-view="overview">
+        <div class="kpi-band">
+          <div class="kpi-card"><div class="kpi-label">成交金额（演示）</div><div class="kpi-value">CNY 12,480.00</div><div class="kpi-hint tone-ok">较昨日此时 +6.2%</div></div>
+          <div class="kpi-card"><div class="kpi-label">支付人数</div><div class="kpi-value">326</div><div class="kpi-hint tone-ok">较昨日 +2.4%</div></div>
+          <div class="kpi-card"><div class="kpi-label">商详访客</div><div class="kpi-value">4,120</div><div class="kpi-hint">较昨日 +1.8%</div></div>
+          <div class="kpi-card"><div class="kpi-label">当日销量</div><div class="kpi-value">415</div><div class="kpi-hint">件 · 97 个 SKU 有数据</div></div>
+          <div class="kpi-card"><div class="kpi-label">备货缺口 SKC</div><div class="kpi-value tone-warn">2</div><div class="kpi-hint">低于备货标准或 1.5 倍周销</div></div>
+          <div class="kpi-card"><div class="kpi-label">待处理下单驳回</div><div class="kpi-value tone-bad">3</div><div class="kpi-hint">需人工确认后重新下单</div></div>
+        </div>
+        <div class="sect-heading"><h2>模块一览</h2><span class="tag plain">点击卡片进入</span></div>
+        <div class="overview-grid" id="module-grid"></div>
+        <p class="hint" style="margin-top:12px">本页为 GitHub Pages 静态演示，所有店铺名、SKU、数字、人员均为虚构示例，与任何真实店铺无关；实际系统运行在本机，通过授权标签页读取 SHEIN 官方只读接口。</p>
+      </section>
+
+      <!-- 自动抓取 -->
+      <section data-view="auto" hidden>
+        <div class="panel">
+          <div class="sect-heading"><h2>抓取计划</h2><span class="tag mint">演示交互</span></div>
+          <p>每天定时自动抓取一次：官方只读接口全部抓完；需要商家后台的指标在浏览器无窗口中登录后抓取，遇到短信验证码在下方弹窗输入。</p>
+          <div class="form-row">
+            <label for="fetch-time">每天抓取时间</label>
+            <input class="input" id="fetch-time" type="time" value="06:00">
+            <button class="btn" id="save-time">保存时间</button>
+            <button class="btn secondary" id="run-all">一键抓取全部（含商家后台）</button>
+            <button class="btn secondary" id="run-official">一键查看免登录信息</button>
+          </div>
+          <p class="hint" id="schedule-state">当前计划：每天 06:00 · 任务状态 就绪 · 下次运行 2026-12-24 06:00（演示）</p>
+        </div>
+        <div class="panel">
+          <div class="sect-heading"><h2>商家后台登录</h2><span class="tag amber">需要短信验证码</span></div>
+          <p>后台会话约 1 天过期。过期时点击「开始登录」，系统会在无窗口浏览器里填好账号密码并触发短信验证码，弹出输入框让你填验证码，登录成功后自动继续抓取。</p>
+          <div class="form-row">
+            <button class="btn" id="start-login">开始登录</button>
+            <span class="hint" id="login-state">未登录（演示）</span>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="sect-heading"><h2>本次抓取结果</h2><span class="tag plain">演示</span></div>
+          <div class="steps" id="steps"></div>
+        </div>
+      </section>
+
+      <!-- A1 -->
+      <section data-view="a1" hidden>
+        <div class="mod-tabs" data-tabs="a1">
+          <button class="mod-tab active" data-tab="daily">每日销量</button>
+          <button class="mod-tab" data-tab="realtime">店铺实时数据</button>
+          <button class="mod-tab" data-tab="profit">结算与净额</button>
+        </div>
+        <div data-tab-panel="a1/daily">
+          <div class="kpi-band">
+            <div class="kpi-card"><div class="kpi-label">成交金额</div><div class="kpi-value">CNY 12,480.00</div><div class="kpi-hint">演示值</div></div>
+            <div class="kpi-card"><div class="kpi-label">支付人数</div><div class="kpi-value">326</div><div class="kpi-hint">演示值</div></div>
+            <div class="kpi-card"><div class="kpi-label">商详访客</div><div class="kpi-value">4,120</div><div class="kpi-hint">演示值</div></div>
+            <div class="kpi-card"><div class="kpi-label">整店销量</div><div class="kpi-value">415</div><div class="kpi-hint">件</div></div>
+          </div>
+          <div class="panel">
+            <div class="sect-heading"><h2>官方 SKU 销量（按统计日）</h2><span class="tag mint">SHEIN 官方只读</span></div>
+            <div class="stat-row">
+              <div>统计日 2026-12-22<b>97 SKU · 415 件</b></div>
+              <div>统计日 2026-12-21<b>95 SKU · 308 件</b></div>
+            </div>
+            <p class="hint">不同统计日的销量不能相加；官方接口只覆盖所选 SKU，不等于全店。</p>
+            <div class="filters">
+              <input class="input" id="a1-search" placeholder="搜索 SKU / 规格">
+              <select class="input" id="a1-sort">
+                <option value="today">按当日销量</option>
+                <option value="r7">按近 7 天销量</option>
+                <option value="r30">按近 30 天销量</option>
+                <option value="stock">按库存</option>
+              </select>
+              <button class="btn small secondary" id="a1-reset">重置</button>
+            </div>
+            <div class="tablewrap"><table id="a1-table">
+              <thead><tr><th>平台 SKU</th><th>规格</th><th class="num">当日销量</th><th class="num">近 7 天</th><th class="num">近 30 天</th><th class="num">库存</th><th>统计截止</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+          </div>
+        </div>
+        <div data-tab-panel="a1/realtime" hidden>
+          <div class="panel">
+            <div class="sect-heading"><h2>商家后台实时数据</h2><span class="tag amber">浏览器抓取 · 演示</span></div>
+            <div class="metrics">
+              <div><dt>成交金额</dt><dd>CNY 12,480.00</dd></div>
+              <div><dt>支付人数</dt><dd>326</dd></div>
+              <div><dt>商详访客</dt><dd>4,120</dd></div>
+              <div><dt>整店销量</dt><dd>415</dd></div>
+            </div>
+            <p class="hint">这是抓取时刻的实时快照，不是逐日历史；后台登录会话约 1 天过期。</p>
+          </div>
+        </div>
+        <div data-tab-panel="a1/profit" hidden>
+          <div class="panel">
+            <div class="sect-heading"><h2>结算与净额（商家后台口径 · 非成本利润）</h2><span class="tag plain">演示</span></div>
+            <div class="metrics">
+              <div><dt>账单条数</dt><dd>71</dd></div>
+              <div><dt>预计结算合计</dt><dd>CNY 20,939.55</dd></div>
+              <div><dt>有明细条数</dt><dd>71</dd></div>
+              <div><dt>公式不符</dt><dd class="tone-warn">4</dd></div>
+            </div>
+            <p class="hint">净结算 = 销售款 + 补款 − 扣款，不等于成本利润（平台不提供成本）。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- A2 -->
+      <section data-view="a2" hidden>
+        <div class="mod-tabs" data-tabs="a2">
+          <button class="mod-tab active" data-tab="shipping">发货单与物流</button>
+          <button class="mod-tab" data-tab="notes">采购单备注人员</button>
+        </div>
+        <div data-tab-panel="a2/shipping">
+          <div class="panel">
+            <div class="sect-heading"><h2>发货单（供应商 → SHEIN 仓）</h2><span class="tag mint">SHEIN 官方只读</span></div>
+            <p class="hint">运单号是供应商发往 SHEIN 仓的物流，不是买家包裹。</p>
+            <div class="tablewrap"><table>
+              <thead><tr><th>发货单号</th><th>物流公司</th><th>运单号</th><th>包裹数</th><th>重量(kg)</th><th>提交时间</th><th>预约到仓</th><th>发货仓</th></tr></thead>
+              <tbody>
+                <tr><td>FH-DEMO-0001</td><td>示例物流</td><td>YD0000000001</td><td class="num">1</td><td class="num">0.08</td><td>2026-12-22 15:26</td><td>2026-12-22 18:00</td><td>总仓</td></tr>
+                <tr><td>FH-DEMO-0002</td><td>示例物流</td><td>YD0000000002</td><td class="num">2</td><td class="num">1.24</td><td>2026-12-22 11:02</td><td>2026-12-22 16:00</td><td>总仓</td></tr>
+                <tr><td>FH-DEMO-0003</td><td>示例快运</td><td>KY0000000003</td><td class="num">1</td><td class="num">0.62</td><td>2026-12-21 19:45</td><td>2026-12-22 09:00</td><td>华南仓</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+        <div data-tab-panel="a2/notes" hidden>
+          <div class="panel">
+            <div class="sect-heading"><h2>采购单备注 = 发货人员</h2><span class="tag mint">演示</span></div>
+            <p class="hint">人员来自采购单备注（PB/PJ 单）；为空或含糊时显示「未写人员」。排序与筛选见 A1。</p>
+            <div class="tablewrap"><table>
+              <thead><tr><th>采购单号</th><th>更新时间</th><th>状态</th><th>平台 SKU</th><th>规格</th><th>备注人员</th><th class="num">下单</th><th class="num">已发</th></tr></thead>
+              <tbody>
+                <tr><td>PB-DEMO-0001</td><td>2026-12-22 13:36</td><td>已送货</td><td>DEMO-SKU-101</td><td>示例色-M</td><td>演示-甲</td><td class="num">55</td><td class="num">55</td></tr>
+                <tr><td>PB-DEMO-0002</td><td>2026-12-22 10:11</td><td>已送货</td><td>DEMO-SKU-102</td><td>示例色-L</td><td>演示-乙</td><td class="num">30</td><td class="num">30</td></tr>
+                <tr><td>PB-DEMO-0003</td><td>2026-12-21 16:40</td><td>部分送货</td><td>DEMO-SKU-103</td><td>示例色-S</td><td>未写人员</td><td class="num">20</td><td class="num">12</td></tr>
+              </tbody>
+            </table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A3 -->
+      <section data-view="a3" hidden>
+        <div class="mod-tabs" data-tabs="a3">
+          <button class="mod-tab active" data-tab="exec">退供单</button>
+          <button class="mod-tab" data-tab="details">商品与包裹明细</button>
+          <button class="mod-tab" data-tab="monthly">月度退件</button>
+        </div>
+        <div data-tab-panel="a3/exec">
+          <div class="panel">
+            <div class="sect-heading"><h2>供应商实物退供执行</h2><span class="tag mint">SHEIN 官方 · 按退供单核对</span></div>
+            <div class="tablewrap"><table>
+              <thead><tr><th>退供单号</th><th>发起时间</th><th>退货类型及原因</th><th class="num">实际处理</th><th>退供状态</th><th>签收状态</th><th>已关联的申请</th></tr></thead>
+              <tbody>
+                <tr><td>TG-DEMO-0001</td><td>2026-12-19</td><td>退货类型：入库问题退<br><small>说明：示例原因文本</small></td><td class="num">1</td><td>平台状态码 4</td><td>未签收</td><td>JH-DEMO-0001</td></tr>
+                <tr><td>TG-DEMO-0002</td><td>2026-12-16</td><td>退货类型：入库问题退<br><small>说明：无条码（示例）</small></td><td class="num">2</td><td>平台状态码 4</td><td>未签收</td><td>JH-DEMO-0002</td></tr>
+              </tbody>
+            </table></div>
+            <p class="hint">这是供应商退供执行，不是买家售后或实退金额。</p>
+          </div>
+        </div>
+        <div data-tab-panel="a3/details" hidden>
+          <div class="panel">
+            <div class="sect-heading"><h2>退供商品与包裹明细</h2><span class="tag mint">演示</span></div>
+            <div class="tablewrap"><table>
+              <thead><tr><th>退供单号</th><th>平台 SKU</th><th>供应商 SKU</th><th>规格</th><th class="num">申请退货</th><th class="num">实际退货</th><th>采购单号</th><th>发货单号</th></tr></thead>
+              <tbody>
+                <tr><td>TG-DEMO-0001</td><td>DEMO-SKU-101</td><td>D-101</td><td>示例色-M</td><td class="num">1</td><td class="num">1</td><td>PB-DEMO-0001</td><td>FH-DEMO-0001</td></tr>
+                <tr><td>TG-DEMO-0002</td><td>DEMO-SKU-104</td><td>D-104</td><td>示例色-XL</td><td class="num">2</td><td class="num">2</td><td>PB-DEMO-0004</td><td>FH-DEMO-0002</td></tr>
+              </tbody>
+            </table></div>
+            <p class="hint">包裹信息：示例物流 YD0000000001 · 交付时间 2026-12-19 14:03（演示）</p>
+          </div>
+        </div>
+        <div data-tab-panel="a3/monthly" hidden>
+          <div class="panel">
+            <div class="sect-heading"><h2>供应商退供（按申请发起时间 · 月度）</h2><span class="tag mint">演示</span></div>
+            <div class="tablewrap"><table>
+              <thead><tr><th>平台 SKU</th><th>SKC</th><th>规格</th><th>对应人员</th><th class="num">计划退供</th><th class="num">实际退供</th><th class="num">报废件数</th></tr></thead>
+              <tbody>
+                <tr><td>DEMO-SKU-101</td><td>DEMO-SKC-01</td><td>示例色-M</td><td>演示-甲</td><td class="num">1</td><td class="num">1</td><td class="num">未取得</td></tr>
+                <tr><td>DEMO-SKU-104</td><td>DEMO-SKC-02</td><td>示例色-XL</td><td>演示-乙</td><td class="num">2</td><td class="num">2</td><td class="num">未取得</td></tr>
+              </tbody>
+            </table></div>
+            <p class="hint">对应人员按平台 SKU 匹配采购单备注；匹配不到显示未取得。此表不是买家退货，不计入买家退款金额。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- A4 -->
+      <section data-view="a4" hidden>
+        <div class="mod-tabs" data-tabs="a4">
+          <button class="mod-tab active" data-tab="low">备货缺口</button>
+          <button class="mod-tab" data-tab="stock">官方销量与库存</button>
+        </div>
+        <div data-tab-panel="a4/low">
+          <div class="panel">
+            <div class="sect-heading"><h2>近 7 天销量偏低的 SKC</h2><span class="tag mint">SHEIN 官方备货页</span></div>
+            <p class="hint">按 SKC 汇总 7 天销量后与备货标准比较；仅展示有标准且偏低的 SKC。</p>
+            <div class="tablewrap"><table>
+              <thead><tr><th>图片</th><th>SKC</th><th>货号</th><th class="num">商家天数</th><th class="num">周销标准</th><th class="num">7 天销量</th><th class="num">预测日销</th><th class="num">库存</th><th>标记</th></tr></thead>
+              <tbody>
+                <tr><td><span class="flag plain">图</span></td><td>DEMO-SKC-03</td><td>D-201</td><td class="num">12.0</td><td class="num">50</td><td class="num">2</td><td class="num">1.2</td><td class="num">86</td><td><span class="flag bad">低于备货标准</span></td></tr>
+                <tr><td><span class="flag plain">图</span></td><td>DEMO-SKC-04</td><td>D-202</td><td class="num">9.5</td><td class="num">38</td><td class="num">3</td><td class="num">2.4</td><td class="num">59</td><td><span class="flag bad">低于备货标准</span></td></tr>
+                <tr><td><span class="flag plain">图</span></td><td>DEMO-SKC-05</td><td>D-203</td><td class="num">21.0</td><td class="num">—</td><td class="num">14</td><td class="num">6.8</td><td class="num">140</td><td><span class="flag plain">待核对（无标准）</span></td></tr>
+              </tbody>
+            </table></div>
+            <p class="hint">共 3 个 SKC 参与汇总，其中 1 个缺备货标准；命中 2 个。</p>
+          </div>
+        </div>
+        <div data-tab-panel="a4/stock" hidden>
+          <div class="panel">
+            <div class="sect-heading"><h2>官方销量与库存明细</h2><span class="tag mint">演示</span></div>
+            <p class="hint">这里演示勾选库存明细表；真实系统支持搜索、排序与分页。</p>
+            <div class="tablewrap"><table><thead><tr><th>平台 SKU</th><th>规格</th><th class="num">库存</th><th class="num">预占</th><th class="num">预测日销</th></tr></thead><tbody>
+              <tr><td>DEMO-SKU-201</td><td>示例色-M</td><td class="num">41</td><td class="num">6</td><td class="num">1.2</td></tr>
+              <tr><td>DEMO-SKU-202</td><td>示例色-L</td><td class="num">31</td><td class="num">3</td><td class="num">0.9</td></tr>
+              <tr><td>DEMO-SKU-203</td><td>示例色-S</td><td class="num">14</td><td class="num">0</td><td class="num">0.6</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- A5 -->
+      <section data-view="a5" hidden>
+        <div class="panel">
+          <div class="sect-heading"><h2>活动报名（三类活动）</h2><span class="tag mint">演示</span></div>
+          <div class="metrics">
+            <div><dt>限时活动</dt><dd>3 个</dd></div>
+            <div><dt>新品托管</dt><dd>2 个</dd></div>
+            <div><dt>备货托管</dt><dd>4 个</dd></div>
+          </div>
+          <div class="tablewrap"><table><thead><tr><th>图片</th><th>活动名称</th><th>活动时间</th><th>折扣力度</th><th>SKC</th><th class="num">活动销量</th></tr></thead><tbody>
+            <tr><td><span class="flag plain">图</span></td><td>示例限时活动 A</td><td>12-20 ~ 12-26</td><td>8 折</td><td>DEMO-SKC-03</td><td class="num">18</td></tr>
+            <tr><td><span class="flag plain">图</span></td><td>示例新品托管 B</td><td>12-01 ~ 12-31</td><td>8.5 折</td><td>DEMO-SKC-04</td><td class="num">9</td></tr>
+            <tr><td><span class="flag plain">图</span></td><td>示例备货托管 C</td><td>12-15 ~ 01-15</td><td>7.5 折</td><td>DEMO-SKC-05</td><td class="num">25</td></tr>
+          </tbody></table></div>
+          <p class="hint">活动销量是演示值；真实系统 Activity 明细来自官方只读接口，缺少的字段会显示未取得。</p>
+        </div>
+      </section>
+
+      <!-- A6 -->
+      <section data-view="a6" hidden>
+        <div class="panel">
+          <div class="sect-heading"><h2>商品指标（后台流量诊断 · 演示）</h2><span class="tag amber">浏览器抓取 · 演示</span></div>
+          <p class="hint">后台「商品流量诊断」只提供近 7 天的 曝光 UV / 销量 / 点击率 / 转化率，没有日期切换控件；未取得的数据不伪造。</p>
+          <div class="tablewrap"><table><thead><tr><th>SKC</th><th>商品</th><th class="num">曝光 UV</th><th class="num">点击率</th><th class="num">转化率</th><th class="num">近 7 天销量</th><th class="num">库存</th><th class="num">预测日销</th></tr></thead><tbody>
+            <tr><td>DEMO-SKC-03</td><td>示例款 A</td><td class="num">3,912</td><td class="num">6.8%</td><td class="num">3.9%</td><td class="num">18</td><td class="num">86</td><td class="num">1.2</td></tr>
+            <tr><td>DEMO-SKC-04</td><td>示例款 B</td><td class="num">2,107</td><td class="num">4.2%</td><td class="num">2.1%</td><td class="num">9</td><td class="num">59</td><td class="num">2.4</td></tr>
+            <tr><td>DEMO-SKC-05</td><td>示例款 C</td><td class="num">8,640</td><td class="num">7.5%</td><td class="num">4.8%</td><td class="num">25</td><td class="num">140</td><td class="num">6.8</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+
+      <!-- A9 -->
+      <section data-view="a9" hidden>
+        <div class="mod-tabs" data-tabs="a9">
+          <button class="mod-tab active" data-tab="review">下单驳回明细</button>
+          <button class="mod-tab" data-tab="calc">备货下单参考</button>
+        </div>
+        <div data-tab-panel="a9/review">
+          <div class="panel">
+            <div class="sect-heading"><h2>备货单审核 / 驳回明细</h2><span class="tag mint">SHEIN 官方 · 待人工处理</span></div>
+            <p class="hint">驳回原因取平台原文；不会在本系统自动下单。</p>
+            <div class="tablewrap"><table><thead><tr><th>备货单号</th><th>申请时间</th><th>审核结果</th><th>驳回原因</th><th>SKC</th><th>平台 SKU</th><th class="num">申请件数</th></tr></thead><tbody>
+              <tr><td>—（未生成）</td><td>2026-12-22 12:10</td><td><span class="flag bad">驳回</span></td><td>下单后可售天数过长，按下单参数重新下单</td><td>DEMO-SKC-04</td><td>DEMO-SKU-202</td><td class="num">30</td></tr>
+              <tr><td>—（未生成）</td><td>2026-12-22 09:02</td><td><span class="flag bad">驳回</span></td><td>示例原因：超出备货标准范围</td><td>DEMO-SKC-03</td><td>DEMO-SKU-201</td><td class="num">12</td></tr>
+            </tbody></table></div>
+          </div>
+        </div>
+        <div data-tab-panel="a9/calc" hidden>
+          <div class="panel">
+            <div class="sect-heading"><h2>备货下单参数参考</h2><span class="tag plain">本地计算 · 不下单</span></div>
+            <div class="metrics">
+              <div><dt>公式</dt><dd style="font-size:14px">预测日销 × 下单参数 − 库存 − 预占</dd></div>
+              <div><dt>参数默认</dt><dd>7 天</dd></div>
+            </div>
+            <p class="hint">真实系统的「下单参数」是本地可调参数，平台建议下单值与本地计算口径可能不同；本系统只给参考，不自动下单。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- A10 -->
+      <section data-view="a10" hidden>
+        <div class="panel">
+          <div class="sect-heading"><h2>低星评价（1–3 星）</h2><span class="tag amber">需要截图 + 中文翻译</span></div>
+          <p class="hint">演示卡片为虚构内容。实际系统用于每日生成评价截图并翻译中文；评价数据源尚未接入。</p>
+          <div class="overview-grid">
+            <div class="module-card" style="cursor:default"><h3>示例评价（2 星）</h3><p>原文（示例）：“The fabric is thinner than expected.”</p><p><b>中文翻译：</b>布料比预期更薄。</p><span class="tag plain">截图占位</span></div>
+            <div class="module-card" style="cursor:default"><h3>示例评价（1 星）</h3><p>原文（示例）：“Arrived 2 days late and wrong color.”</p><p><b>中文翻译：</b>晚到 2 天且颜色错误。</p><span class="tag plain">截图占位</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 数据来源 -->
+      <section data-view="sources" hidden>
+        <div class="panel">
+          <div class="sect-heading"><h2>数据来源（演示）</h2><span class="tag mint">官方只读</span></div>
+          <p class="hint">真实系统通过 SHEIN 官方只读接口与商家后台（浏览器抓取）取数；缺失数据标注「未取得」，不填 0、不估算。</p>
+          <div class="tablewrap"><table><thead><tr><th>来源</th><th>用途</th><th>方式</th></tr></thead><tbody>
+            <tr><td>官方 SKU 销量</td><td>A1/A4/A6/A9</td><td>官方接口 / 商家后台</td></tr>
+            <tr><td>采购单与备注</td><td>A2/A3 人员</td><td>官方接口</td></tr>
+            <tr><td>备货页库存与预测</td><td>A4/A9</td><td>官方接口</td></tr>
+            <tr><td>活动报名</td><td>A5</td><td>官方接口（部分字段未覆盖）</td></tr>
+            <tr><td>流量诊断指标</td><td>A6</td><td>商家后台 浏览器抓取</td></tr>
+            <tr><td>评价（1–3 星）</td><td>A10</td><td>待接入</td></tr>
+          </tbody></table></div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<!-- OTP 弹窗（演示） -->
+<div class="modal" id="otp-modal">
+  <div class="modal-card">
+    <h3>请输入短信验证码</h3>
+    <p>后台登录触发了短信验证。验证码发到已绑定的手机（演示）。输入后系统会继续登录并自动抓取。</p>
+    <div class="form-row"><input class="input" id="otp-input" placeholder="6 位验证码" autocomplete="one-time-code"><button class="btn" id="otp-submit">提交</button><button class="btn secondary" id="otp-cancel">取消</button></div>
+    <p class="hint" id="otp-hint">演示模式：任意 6 位数字即可。</p>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const META = {
+  overview: {crumb:'总览', eyebrow:'OVERVIEW', title:'总览', desc:'全局看板：核心指标与 A1–A10 各模块状态（虚构示例）。'},
+  auto: {crumb:'自动抓取', eyebrow:'AUTO', title:'自动抓取', desc:'设置每日抓取时间；一键抓取全部；需要登录时在无窗口浏览器中自动登录，验证码在此弹窗输入。'},
+  a1: {crumb:'A1 销售日报', eyebrow:'A1', title:'A1 销售日报', desc:'按统计日查看官方 SKU 销量；店铺实时数据来自商家后台。'},
+  a2: {crumb:'A2 发货与人员', eyebrow:'A2', title:'A2 发货与人员', desc:'官方采购单、发货单、物流；发货人员取自采购单备注。'},
+  a3: {crumb:'A3 退件与退货', eyebrow:'A3', title:'A3 退件与退货', desc:'退供单、商品与包裹明细、月度退件与对应人员。'},
+  a4: {crumb:'A4 备货日报', eyebrow:'A4', title:'A4 备货日报', desc:'近 7 天销量低于备货标准的 SKC 与库存明细。'},
+  a5: {crumb:'A5 活动报名', eyebrow:'A5', title:'A5 活动报名', desc:'限时活动、新品托管、备货托管（部分字段官方未覆盖）。'},
+  a6: {crumb:'A6 商品指标', eyebrow:'A6', title:'A6 商品指标', desc:'商家后台流量诊断指标（近 7 天），与官方销量/库存联合查看。'},
+  a9: {crumb:'A9 备货与驳回', eyebrow:'A9', title:'A9 备货与驳回', desc:'下单驳回明细转人工；备货下单参数参考计算（不会自动下单）。'},
+  a10: {crumb:'A10 差评提醒', eyebrow:'A10', title:'A10 差评提醒', desc:'1–3 星评价截图与中文翻译（数据源待接入）。'},
+  sources: {crumb:'数据来源', eyebrow:'SOURCES', title:'数据来源', desc:'官方只读接口与商家后台抓取说明。'}
+};
+const MODULES = [
+  ['A1','销售日报','官方 SKU 销量 + 商家后台实时指标，支持排序与统计日。','已完成','a1'],
+  ['A2','发货与人员','采购单、发货单物流、采购单备注人员。','已完成','a2'],
+  ['A3','退件与退货','退供单/商品/包裹明细；供应商退供月度汇总。','部分覆盖','a3'],
+  ['A4','备货日报','按 SKC 汇总，找出低于备货标准的 SKC。','已完成','a4'],
+  ['A5','活动报名','三类活动与报名记录。','部分覆盖','a5'],
+  ['A6','商品指标','流量诊断指标来自商家后台（近 7 天）。','部分覆盖','a6'],
+  ['A9','备货与驳回','驳回明细转人工；下单参数参考。','部分覆盖','a9'],
+  ['A10','差评提醒','评价截图与中文翻译（数据源待接入）。','待补数据','a10'],
+  ['A7/A8','图片草稿 / 机会商品','本轮不在开放范围。','未开放','overview']
+];
+document.getElementById('module-grid').innerHTML = MODULES.map(m=>`
+  <div class="module-card" data-go="${m[4]}" tabindex="0" role="button">
+    <div class="module-id">${m[0]}</div><h3>${m[1]}</h3><p>${m[2]}</p>
+    <span class="tag ${m[3]==='已完成'?'mint':m[3]==='部分覆盖'?'amber':'plain'}">${m[3]}</span>
+  </div>`).join('');
+
+function go(route){
+  if(!META[route]) route='overview';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden = s.dataset.view!==route);
+  document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active', b.dataset.route===route));
+  const m=META[route];
+  document.getElementById('crumb').textContent=m.crumb;
+  document.getElementById('eyebrow').textContent=m.eyebrow;
+  document.getElementById('eyebrow-route').textContent=route;
+  document.getElementById('page-title').textContent=m.title;
+  document.getElementById('page-desc').textContent=m.desc;
+  if(history.replaceState) history.replaceState(null,'','#'+route);
+}
+document.addEventListener('click',e=>{
+  const nav=e.target.closest('.nav-item'); if(nav){go(nav.dataset.route);return}
+  const card=e.target.closest('[data-go]'); if(card){go(card.dataset.go);return}
+  const tab=e.target.closest('.mod-tab');
+  if(tab){
+    const box=tab.closest('.mod-tabs'); const mod=box.dataset.tabs;
+    box.querySelectorAll('.mod-tab').forEach(t=>t.classList.toggle('active', t===tab));
+    document.querySelectorAll(`[data-tab-panel^="${mod}/"]`).forEach(p=>p.hidden = p.dataset.tabPanel!==`${mod}/${tab.dataset.tab}`);
+  }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Enter'){const c=e.target.closest('[data-go]'); if(c) go(c.dataset.go)} });
+
+/* A1 表格：演示排序/搜索 */
+const A1 = [
+  ['DEMO-SKU-101','示例色-M',128,642,2210,86,'2026-12-22'],
+  ['DEMO-SKU-102','示例色-L',96,512,1890,59,'2026-12-22'],
+  ['DEMO-SKU-103','示例色-S',71,388,1470,140,'2026-12-22'],
+  ['DEMO-SKU-104','示例色-XL',54,301,1204,32,'2026-12-22'],
+  ['DEMO-SKU-105','示例色-XXL',33,190,760,12,'2026-12-22'],
+  ['DEMO-SKU-106','示例色-M',21,124,520,25,'2026-12-22'],
+  ['DEMO-SKU-107','示例色-L',12,88,310,41,'2026-12-22'],
+  ['DEMO-SKU-108','示例色-S',5,44,168,17,'2026-12-21'],
+  ['DEMO-SKU-109','示例色-XL',2,21,90,9,'2026-12-21'],
+  ['DEMO-SKU-110','示例色-M',0,9,44,4,'2026-12-21']
+];
+function renderA1(){
+  const q=(document.getElementById('a1-search').value||'').toLowerCase().trim();
+  const sortBy=document.getElementById('a1-sort').value;
+  const idx={today:2,r7:3,r30:4,stock:5}[sortBy];
+  const rows=A1.filter(r=>!q||r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q)).slice().sort((a,b)=>b[idx]-a[idx]);
+  document.querySelector('#a1-table tbody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num">${r[2]}</td><td class="num">${r[3]}</td><td class="num">${r[4]}</td><td class="num">${r[5]}</td><td>${r[6]}</td></tr>`).join('');
+}
+document.getElementById('a1-search').addEventListener('input',renderA1);
+document.getElementById('a1-sort').addEventListener('change',renderA1);
+document.getElementById('a1-reset').addEventListener('click',()=>{document.getElementById('a1-search').value='';document.getElementById('a1-sort').value='today';renderA1()});
+renderA1();
+
+/* 自动抓取演示 */
+const STEPS = [
+  ['purchase_preview','官方采购单','ok','2 张单'],
+  ['sales_batch','官方 SKU 销量','ok','97 个 SKU'],
+  ['stocking','备货页库存与预测','ok','31 个 SKC'],
+  ['sku_specs','SKU 规格','ok','97 条'],
+  ['store_dashboard','商家后台实时数据','ok','4 个指标'],
+  ['finance','官方账单','ok','20 条'],
+  ['shipping','发货单物流','ok','247 条'],
+  ['purchase_notes','采购单备注人员','ok','5 人 / 257 单'],
+  ['review_orders','备货单驳回明细','ok','357 单 / 81 驳回'],
+  ['supplier_returns','供应商退供','ok','1 条'],
+  ['return_details','退供商品与包裹明细','ok','10 张退供单']
+];
+function renderSteps(list){
+  document.getElementById('steps').innerHTML=(list||STEPS).map(s=>`<div class="step"><b>${s[1]} <small style="color:#8aa39a">${s[0]}</small></b><span>${s[3]} <span class="flag ${s[2]==='ok'?'ok':'warn'}">${s[2]==='ok'?'成功':'待处理'}</span></span></div>`).join('');
+}
+renderSteps();
+document.getElementById('save-time').addEventListener('click',()=>{
+  const t=document.getElementById('fetch-time').value||'06:00';
+  document.getElementById('schedule-state').textContent=`当前计划：每天 ${t} · 任务状态 就绪 · 下次运行 2026-12-24 ${t}（演示）`;
+  toast('已保存：每天 '+t+' 自动抓取（演示）');
+});
+function runAll(){
+  document.getElementById('steps').innerHTML='<div class="step"><b>正在抓取……</b><span>演示进度</span></div>';
+  setTimeout(()=>{renderSteps();toast('一键抓取完成（演示）')},900);
+}
+document.getElementById('run-all').addEventListener('click',()=>{
+  document.getElementById('login-state').textContent='检测到后台会话已过期，需要短信验证码（演示）';
+  document.getElementById('otp-input').value='';
+  document.getElementById('otp-modal').classList.add('open');
+});
+document.getElementById('run-official').addEventListener('click',()=>{ toast('免登录官方数据已刷新（演示）'); renderSteps(STEPS.filter(s=>s[0]!=='store_dashboard')) });
+document.getElementById('start-login').addEventListener('click',()=>{document.getElementById('otp-modal').classList.add('open')});
+document.getElementById('otp-cancel').addEventListener('click',()=>document.getElementById('otp-modal').classList.remove('open'));
+document.getElementById('otp-submit').addEventListener('click',()=>{
+  const code=(document.getElementById('otp-input').value||'').trim();
+  if(!/^\d{4,8}$/.test(code)){document.getElementById('otp-hint').textContent='请输入 4–8 位数字验证码（演示）';return}
+  document.getElementById('otp-modal').classList.remove('open');
+  document.getElementById('login-state').textContent='已登录（演示）';
+  document.getElementById('otp-hint').textContent='演示模式：任意 4–8 位数字即可。';
+  runAll();
+});
+let toastTimer;
+function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2200)}
+
+go((location.hash||'#overview').slice(1));
+window.addEventListener('hashchange',()=>go((location.hash||'#overview').slice(1)));
+</script>
+</body>
+</html>

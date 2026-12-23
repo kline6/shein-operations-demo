@@ -52,11 +52,11 @@ button{font-family:inherit}
 .metrics>div{background:var(--soft);border:1px solid #e6efea;border-radius:12px;padding:12px 14px;min-width:0}
 .metrics dt{font-size:12px;color:var(--sub);line-height:1.4}
 .metrics dd{margin:4px 0 0;font-size:25px;font-weight:800;letter-spacing:-.02em;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}
-.kpi-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:0 0 14px}
+.kpi-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 14px}
 .kpi-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .kpi-label{font-size:12px;color:var(--sub)}
-.kpi-value{font-size:28px;font-weight:800;color:var(--brand);letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
-.kpi-hint{font-size:11.5px;color:#7f938c;margin-top:2px}
+.kpi-value{font-size:26px;font-weight:800;color:var(--brand);letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi-value .cur{font-size:12px;font-weight:700;color:var(--sub);margin-right:3px;letter-spacing:.02em;vertical-align:2px}\n.kpi-hint{font-size:11.5px;color:#7f938c;margin-top:2px}
 .tone-ok{color:#1c7a57}.tone-warn{color:var(--amber)}.tone-bad{color:var(--bad)}
 .overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .module-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:box-shadow .15s,transform .15s}
@@ -140,7 +140,7 @@ td small{color:#8aa39a}
       <!-- 总览 -->
       <section data-view="overview">
         <div class="kpi-band">
-          <div class="kpi-card"><div class="kpi-label">成交金额（演示）</div><div class="kpi-value">CNY 12,480.00</div><div class="kpi-hint tone-ok">较昨日此时 +6.2%</div></div>
+          <div class="kpi-card"><div class="kpi-label">成交金额（演示）</div><div class="kpi-value"><span class="cur">CNY</span>12,480.00</div><div class="kpi-hint tone-ok">较昨日此时 +6.2%</div></div>
           <div class="kpi-card"><div class="kpi-label">支付人数</div><div class="kpi-value">326</div><div class="kpi-hint tone-ok">较昨日 +2.4%</div></div>
           <div class="kpi-card"><div class="kpi-label">商详访客</div><div class="kpi-value">4,120</div><div class="kpi-hint">较昨日 +1.8%</div></div>
           <div class="kpi-card"><div class="kpi-label">当日销量</div><div class="kpi-value">415</div><div class="kpi-hint">件 · 97 个 SKU 有数据</div></div>
@@ -189,7 +189,7 @@ td small{color:#8aa39a}
         </div>
         <div data-tab-panel="a1/daily">
           <div class="kpi-band">
-            <div class="kpi-card"><div class="kpi-label">成交金额</div><div class="kpi-value">CNY 12,480.00</div><div class="kpi-hint">演示值</div></div>
+            <div class="kpi-card"><div class="kpi-label">成交金额</div><div class="kpi-value"><span class="cur">CNY</span>12,480.00</div><div class="kpi-hint">演示值</div></div>
             <div class="kpi-card"><div class="kpi-label">支付人数</div><div class="kpi-value">326</div><div class="kpi-hint">演示值</div></div>
             <div class="kpi-card"><div class="kpi-label">商详访客</div><div class="kpi-value">4,120</div><div class="kpi-hint">演示值</div></div>
             <div class="kpi-card"><div class="kpi-label">整店销量</div><div class="kpi-value">415</div><div class="kpi-hint">件</div></div>
@@ -221,7 +221,7 @@ td small{color:#8aa39a}
           <div class="panel">
             <div class="sect-heading"><h2>商家后台实时数据</h2><span class="tag amber">浏览器抓取 · 演示</span></div>
             <div class="metrics">
-              <div><dt>成交金额</dt><dd>CNY 12,480.00</dd></div>
+              <div><dt>成交金额</dt><dd>12,480.00</dd></div>
               <div><dt>支付人数</dt><dd>326</dd></div>
               <div><dt>商详访客</dt><dd>4,120</dd></div>
               <div><dt>整店销量</dt><dd>415</dd></div>
@@ -234,7 +234,7 @@ td small{color:#8aa39a}
             <div class="sect-heading"><h2>结算与净额（商家后台口径 · 非成本利润）</h2><span class="tag plain">演示</span></div>
             <div class="metrics">
               <div><dt>账单条数</dt><dd>71</dd></div>
-              <div><dt>预计结算合计</dt><dd>CNY 20,939.55</dd></div>
+              <div><dt>预计结算合计</dt><dd>20,939.55</dd></div>
               <div><dt>有明细条数</dt><dd>71</dd></div>
               <div><dt>公式不符</dt><dd class="tone-warn">4</dd></div>
             </div>

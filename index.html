@@ -3,65 +3,65 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="SHEIN 全托管运营工作台 · 界面演示（虚构数据）">
-<title>SHEIN 运营工作台 · 界面演示</title>
+<meta name="description" content="SHEIN新运营工作台 · 界面演示（虚构数据）">
+<title>SHEIN新运营工作台 · 界面演示</title>
 <style>
 :root{
-  --ink:#12211c;--sub:#5d726b;--line:#e2eae6;--card:#fff;--bg:#f3f6f4;
-  --brand:#0f3d31;--brand-2:#17624f;--accent:#1f9d68;--amber:#b7791f;--bad:#b4413c;--soft:#f6faf8;
+  --ink:#17293b;--sub:#5d7287;--line:#dfe8f0;--card:#fff;--bg:#f2f6f9;
+  --brand:#2f597f;--brand-2:#3a6a94;--accent:#1272a3;--amber:#b7791f;--bad:#b4413c;--soft:#f5f9fc;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:"Inter","PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
 button{font-family:inherit}
 .shell{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}
-.rail{background:linear-gradient(180deg,#0c2f27 0%,#0f3d31 60%,#0e352b 100%);padding:14px 10px 12px;color:#cfe3db;position:sticky;top:0;height:100vh;overflow:auto}
-.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px}
-.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7fe3b5,#2fa37a);color:#083b2c;font-weight:900;display:grid;place-items:center;font-size:15px}
-.brand strong{display:block;font-size:14px;color:#fff;letter-spacing:.02em}
-.brand small{display:block;font-size:11px;color:#86a89c}
-.nav-caption{font-size:10.5px;letter-spacing:.14em;color:#86a89c;font-weight:600;margin:14px 10px 6px}
-.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:#cfe3db;font-size:13px;border-radius:10px;min-height:38px;padding:0 10px;cursor:pointer;margin-bottom:2px}
-.nav-item:hover{background:rgba(255,255,255,.08);color:#fff}
-.nav-item.active{background:linear-gradient(90deg,rgba(127,227,181,.22),rgba(255,255,255,.05));color:#fff;box-shadow:inset 3px 0 0 #7fe3b5}
+.rail{background:linear-gradient(180deg,#35628b 0%,#2f587e 55%,#284d70 100%);padding:14px 10px 12px;color:#d6e4f1;position:sticky;top:0;height:100vh;overflow:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:4px 8px 14px;border-bottom:1px solid rgba(255,255,255,.14)}
+.brand-mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,#7fe3b5,#2fa37a);color:#083b2c;font-weight:900;display:grid;place-items:center;font-size:15px;flex:none}
+.brand strong{display:block;font-size:14px;color:#fff;letter-spacing:0;white-space:nowrap}
+.brand small{display:block;font-size:11px;color:#b8cfe4}
+.nav-caption{font-size:10.5px;letter-spacing:.14em;color:#a7c0d9;font-weight:600;margin:14px 10px 6px}
+.nav-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;text-align:left;border:0;background:transparent;color:#d6e4f1;font-size:13px;border-radius:10px;min-height:38px;padding:0 10px;cursor:pointer;margin-bottom:2px}
+.nav-item:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-item.active{background:#dceaf8;color:#173c5c;box-shadow:none;font-weight:600}
 .nav-item small{opacity:.55;font-size:11px}
-.rail-foot{border-top:1px solid rgba(255,255,255,.1);padding:12px 8px 2px;margin-top:12px;font-size:11px;color:#86a89c}
+.rail-foot{border-top:1px solid rgba(255,255,255,.14);padding:12px 8px 2px;margin-top:12px;font-size:11px;color:#b8cfe4}
 .topbar{background:rgba(255,255,255,.88);backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--line);height:52px;display:flex;align-items:center;gap:14px;padding:0 28px;position:sticky;top:0;z-index:5}
-.crumb{font-size:12.5px;color:#7f938c}
+.crumb{font-size:12.5px;color:#7d92a6}
 .crumb b{color:var(--ink)}
 .led{width:7px;height:7px;border-radius:50%;background:#2fb488;box-shadow:0 0 0 3px rgba(47,180,136,.18);margin-left:auto}
 .topbar .env{font-size:11.5px;color:#8aa39a}
 .canvas{padding:22px 28px 48px;max-width:1560px;margin:0 auto}
 .page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:2px 0 16px;padding:2px}
-.page-eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;color:#7f938c;font-weight:700}
-.page-eyebrow b{background:#e6f2eb;color:#1c5a44;border-radius:6px;padding:2px 7px;font-size:11px;letter-spacing:0}
-.page-eyebrow .dot{width:14px;height:1px;background:#b9cbc4}
+.page-eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;color:#7d92a6;font-weight:700}
+.page-eyebrow b{background:#dceaf7;color:#1f5f8c;border-radius:6px;padding:2px 7px;font-size:11px;letter-spacing:0}
+.page-eyebrow .dot{width:14px;height:1px;background:#c2d3e2}
 .page-head h1{margin:6px 0 4px;font-size:24px;letter-spacing:-.01em;line-height:1.2}
 .page-head p{margin:0;color:var(--sub);font-size:13px;line-height:1.55;max-width:82ch}
 .page-head-side{display:flex;gap:8px;flex-wrap:wrap;flex:none}
 .tag{font-size:11px;border-radius:999px;padding:3px 9px;font-weight:600;white-space:nowrap}
 .tag.mint{background:#e6f5ee;color:#1c6b51}
 .tag.amber{background:#fbf1dd;color:#8a5a12}
-.tag.plain{background:#eef2f0;color:#5d726b}
+.tag.plain{background:#eef3f8;color:#52697e}
 .tag.bad{background:#fbe9e8;color:#9c322d}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,61,49,.04),0 14px 34px -26px rgba(15,61,49,.35)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(24,52,82,.04),0 14px 34px -26px rgba(24,52,82,.28)}
 .panel h2{font-size:16px;font-weight:700;margin:0}
 .sect-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
 .panel p{color:var(--sub);font-size:12.8px;line-height:1.6;margin:.4rem 0}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
-.metrics>div{background:var(--soft);border:1px solid #e6efea;border-radius:12px;padding:12px 14px;min-width:0}
+.metrics>div{background:var(--soft);border:1px solid #e3ecf3;border-radius:12px;padding:12px 14px;min-width:0}
 .metrics dt{font-size:12px;color:var(--sub);line-height:1.4}
-.metrics dd{margin:4px 0 0;font-size:25px;font-weight:800;letter-spacing:-.02em;color:var(--brand);line-height:1.15;font-variant-numeric:tabular-nums}
+.metrics dd{margin:4px 0 0;font-size:25px;font-weight:800;letter-spacing:-.02em;color:#17293b;line-height:1.15;font-variant-numeric:tabular-nums}
 .kpi-band{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0 0 14px}
 .kpi-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
 .kpi-label{font-size:12px;color:var(--sub)}
-.kpi-value{font-size:23px;font-weight:800;color:var(--brand);letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpi-value{font-size:23px;font-weight:800;color:#17293b;letter-spacing:-.03em;margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpi-value .cur{font-size:12px;font-weight:700;color:var(--sub);margin-right:3px;letter-spacing:.02em;vertical-align:2px}
-.kpi-hint{font-size:11.5px;color:#7f938c;margin-top:2px}
-.tone-ok{color:#1c7a57}.tone-warn{color:var(--amber)}.tone-bad{color:var(--bad)}
+.kpi-hint{font-size:11.5px;color:#8a9cab;margin-top:2px}
+.tone-amount .kpi-value{color:#1272a3}.tone-ok{color:#1c7a57}.tone-warn{color:var(--amber)}.tone-bad{color:var(--bad)}
 .overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 .module-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;cursor:pointer;transition:box-shadow .15s,transform .15s}
-.module-card:hover{box-shadow:0 10px 26px -18px rgba(15,61,49,.5);transform:translateY(-1px)}
+.module-card:hover{box-shadow:0 10px 26px -18px rgba(24,52,82,.45);transform:translateY(-1px)}
 .module-card .module-id{font-size:11px;font-weight:700;letter-spacing:.1em;color:#8aa39a}
 .module-card h3{font-size:15px;margin:4px 0 6px}
 .module-card p{font-size:12.5px;color:var(--sub);margin:0 0 10px;line-height:1.55}
@@ -70,16 +70,16 @@ button{font-family:inherit}
 .mod-tab.active{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
 .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin-top:10px;background:#fff}
 table{border-collapse:collapse;width:100%;font-size:12.8px}
-th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #edf1ef;white-space:nowrap}
-thead th{background:#f7faf8;color:#4d635c;font-weight:600;font-size:12px;position:sticky;top:0}
-tbody tr:hover{background:#fafcfb}
+th,td{padding:9px 12px;text-align:left;border-bottom:1px solid #eef3f8;white-space:nowrap}
+thead th{background:#f0f5fa;color:#45596e;font-weight:600;font-size:12px;position:sticky;top:0}
+tbody tr:hover{background:#f6f9fc}
 td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 td small{color:#8aa39a}
 .flag{display:inline-block;font-size:11px;border-radius:999px;padding:2px 8px;font-weight:600}
 .flag.ok{background:#e6f5ee;color:#1c6b51}
 .flag.warn{background:#fbf1dd;color:#8a5a12}
 .flag.bad{background:#fbe9e8;color:#9c322d}
-.flag.plain{background:#eef2f0;color:#5d726b}
+.flag.plain{background:#eef3f8;color:#52697e}
 .btn{border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;border:1px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
 .btn.secondary{background:#fff;color:var(--brand)}
 .btn.small{padding:5px 10px;font-size:12px}
@@ -87,14 +87,14 @@ td small{color:#8aa39a}
 .filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0 4px}
 .form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
 .steps{display:grid;gap:6px;margin-top:10px}
-.step{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border:1px solid #e6efea;border-radius:10px;padding:8px 12px;font-size:12.5px}
+.step{display:flex;justify-content:space-between;gap:12px;background:var(--soft);border:1px solid #e3ecf3;border-radius:10px;padding:8px 12px;font-size:12.5px}
 .step b{font-weight:600}
 .modal{position:fixed;inset:0;background:rgba(12,30,24,.42);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
 .modal.open{display:flex}
 .modal-card{background:#fff;border-radius:16px;max-width:420px;width:100%;padding:20px 22px;box-shadow:0 30px 80px -30px rgba(0,0,0,.5)}
 .modal-card h3{margin:0 0 6px;font-size:16px}
 .modal-card p{color:var(--sub);font-size:12.8px;line-height:1.55;margin:0 0 12px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0f3d31;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2f597f;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
 .toast.show{opacity:1}
 .stat-row{display:flex;gap:18px;flex-wrap:wrap;margin:6px 0 2px}
 .stat-row div{font-size:12.5px;color:var(--sub)}
@@ -107,7 +107,7 @@ td small{color:#8aa39a}
 <body>
 <div class="shell">
   <aside class="rail">
-    <div class="brand"><div class="brand-mark">S</div><div><strong>SHEIN 运营</strong><small>全托管工作台</small></div></div>
+    <div class="brand"><div class="brand-mark">S</div><div><strong>SHEIN新运营工作台</strong><small>全托管工作台</small></div></div>
     <div class="nav-caption">工作空间</div>
     <button class="nav-item" data-route="overview"><span>总览</span><small>overview</small></button>
     <button class="nav-item" data-route="auto"><span>自动抓取</span><small>auto</small></button>
@@ -125,7 +125,7 @@ td small{color:#8aa39a}
   </aside>
   <main>
     <header class="topbar">
-      <div class="crumb">运营工作台 / <b id="crumb">总览</b></div>
+      <div class="crumb">SHEIN新运营工作台 / <b id="crumb">总览</b></div>
       <span class="led"></span><span class="env">演示环境 · 虚构数据</span>
     </header>
     <div class="canvas">
